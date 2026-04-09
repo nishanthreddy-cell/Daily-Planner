@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskForge Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="authSection" class="auth-card">
+        <div class="auth-layout">
+          <aside class="auth-visual" aria-hidden="true">
+            <div class="auth-visual-overlay">
+              <div class="auth-logo">
+                <span class="auth-logo-icon">TF</span>
+                <div>
+                  <p class="auth-logo-title">TaskForge Pro</p>
+                  <p class="auth-logo-subtitle">Execution, elevated</p>
+                </div>
+              </div>
+              <p class="auth-kicker">Task Management Suite</p>
+              <h2>Welcome Back</h2>
+              <p>Plan your day, finish your tasks, and stay focused.</p>
+            </div>
+          </aside>
+
+          <div class="auth-form-wrap">
+            <h2>Login</h2>
+            <p class="auth-helper">Sign in to continue</p>
+
+            <form id="authForm" class="auth-form">
+              <input id="username" placeholder="Username or email" minlength="3" required />
+              <input id="email" type="email" placeholder="Email (for registration)" />
+              <input id="phone" placeholder="Phone number (for registration)" />
+              <input id="password" type="password" placeholder="Password" minlength="6" required />
+
+              <label class="auth-check">
+                <input type="checkbox" />
+                <span>Remember me</span>
+              </label>
+
+              <button type="submit" id="loginBtn">Login</button>
+              <p class="auth-signup-note">New account? Fill username, email, phone, password and click Create account.</p>
+              <button type="button" id="registerBtn" class="auth-register-btn">Create account</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="todoSection" class="dashboard hidden">
+        <button id="menuToggleBtn" class="hamburger-toggle" type="button" aria-label="Toggle navigation menu" title="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <aside class="sidebar-panel">
+          <div class="sidebar-rail" aria-label="Primary tools">
+            <button id="railDashboardBtn" class="rail-btn rail-btn-brand" type="button" title="Dashboard">TL</button>
+            <button id="railAddTaskBtn" class="rail-btn rail-btn-add" type="button" title="Add task">+</button>
+            <button id="railNotesBtn" class="rail-btn" type="button" title="Notes">[]</button>
+            <button id="railPeopleBtn" class="rail-btn" type="button" title="People">o</button>
+            <button id="railAnalyticsBtn" class="rail-btn" type="button" title="Analytics">*</button>
+            <button id="railTimerBtn" class="rail-btn" type="button" title="Timer">)</button>
+            <button id="railCalendarBtn" class="rail-btn" type="button" title="Calendar">C</button>
+            <div class="rail-spacer"></div>
+            <button id="themeToggleBtn" class="rail-btn" type="button" aria-label="Toggle theme" title="Toggle theme">T</button>
+            <button id="logoutBtn" class="rail-btn" type="button" title="Logout">L</button>
+          </div>
+
+          <div class="sidebar-menu">
+            <div class="brand-block">
+              <div class="brand-icon">My</div>
+              <div>
+                <h2>My Task</h2>
+                <p>Daily Planner</p>
+              </div>
+            </div>
+
+            <section class="sidebar-user" aria-label="Profile summary">
+              <div class="sidebar-avatar">TF</div>
+              <div>
+                <p class="sidebar-user-name">TaskForge User</p>
+                <p class="sidebar-user-mail">Workspace member</p>
+              </div>
+            </section>
+
+            <section class="sidebar-group">
+              <p class="sidebar-title">Task Space</p>
+              <button id="allTasksFilterBtn" class="side-link active" type="button">All Task <span id="allTasksCount" class="chip-count">0</span></button>
+              <button id="pendingTasksFilterBtn" class="side-link" type="button">In Progress <span id="pendingTasksCount" class="chip-count">0</span></button>
+              <button id="completedTasksFilterBtn" class="side-link" type="button">Completed <span id="completedTasksCount" class="chip-count">0</span></button>
+            </section>
+
+            <section class="sidebar-group">
+              <p class="sidebar-title">Departments</p>
+              <p class="sidebar-item">Sales</p>
+              <p class="sidebar-item">Operations</p>
+              <p class="sidebar-item">Marketing</p>
+              <p class="sidebar-item">Finance</p>
+              <p class="sidebar-item">Customer Service</p>
+            </section>
+
+            <section class="sidebar-group quick-nav" aria-label="Task navigation">
+              <p class="sidebar-title">Views</p>
+              <button id="navHistoryBtn" class="ghost side-ghost" type="button">History</button>
+              <button id="navCalendarBtn" class="ghost side-ghost" type="button">Calendar</button>
+              <button id="navSettingsBtn" class="ghost side-ghost" type="button">Settings</button>
+              <p id="navLoginDetails" class="nav-login-details">Login details</p>
+              <p id="currentViewLabel" class="current-view-label">Current view: Task List</p>
+            </section>
+          </div>
+        </aside>
+
+        <section class="dashboard-main">
+          <header class="dashboard-header">
+            <div class="dashboard-topline" aria-hidden="true">
+              <div class="utility-actions">
+                <button id="utilitySearchBtn" class="utility-btn" type="button" title="Focus search">⌕</button>
+                <button id="utilityCopyBtn" class="utility-btn" type="button" title="Copy current view">⎘</button>
+                <button id="utilityMenuBtn" class="utility-btn" type="button" title="Toggle menu">☰</button>
+              </div>
+              <p class="workspace-date">Tuesday 08/04/2026</p>
+            </div>
+            <div>
+              <h1>My Dashboard</h1>
+              <p class="dashboard-subtitle">Good morning, <span id="greetingName">User</span>! You have <span id="pendingTasksHeadline">0</span> pending tasks.</p>
+            </div>
+            <div class="dashboard-actions">
+              <input id="searchInput" class="search-control" placeholder="Search tasks..." />
+              <button id="focusAddTaskBtn" type="button">+ Add New Task</button>
+            </div>
+          </header>
+
+          <section class="metrics-grid">
+            <article class="progress-card">
+              <h3>Daily Goals Progress</h3>
+              <p>Keep it up! You are making great progress.</p>
+              <div class="progress-copy">
+                <span id="progressLabel">0 of 0 tasks completed</span>
+                <span id="progressPercent">0%</span>
+              </div>
+              <div class="progress-track">
+                <span id="progressFill"></span>
+              </div>
+            </article>
+            <article class="stat-card warning">
+              <p class="stat-value" id="averageRatingValue">0.0</p>
+              <p class="stat-label">Average Rating</p>
+            </article>
+            <article class="stat-card success">
+              <p class="stat-value" id="doneWeekCount">0</p>
+              <p class="stat-label">Done this week</p>
+            </article>
+          </section>
+
+          <section id="taskPageSection">
+            <div class="task-compose card-inline">
+              <form id="taskForm" class="row task-form-row">
+                <input id="taskTitle" placeholder="Add a new task..." required />
+                <input id="taskCategory" list="categoryExamples" placeholder="Category" />
+                <input id="taskDate" type="date" />
+                <button type="submit">Add</button>
+              </form>
+              <div class="filters row">
+                <select id="categoryFilter">
+                  <option value="">All Categories</option>
+                  <option value="General">General</option>
+                  <option value="Work">Work</option>
+                  <option value="Personal">Personal</option>
+                  <option value="Study">Study</option>
+                  <option value="Health">Health</option>
+                </select>
+                <select id="statusFilter">
+                  <option value="all">All</option>
+                  <option value="pending">Pending</option>
+                  <option value="completed">Completed</option>
+                </select>
+                <select id="sortByDate">
+                  <option value="desc">Newest</option>
+                  <option value="asc">Oldest</option>
+                  <option value="rating_desc">Highest Rated</option>
+                  <option value="rating_asc">Lowest Rated</option>
+                </select>
+                <select id="ratingFilter">
+                  <option value="0">All Ratings</option>
+                  <option value="1">1★ and above</option>
+                  <option value="2">2★ and above</option>
+                  <option value="3">3★ and above</option>
+                  <option value="4">4★ and above</option>
+                  <option value="5">5★ only</option>
+                </select>
+              </div>
+              <datalist id="categoryExamples">
+                <option value="General"></option>
+                <option value="Work"></option>
+                <option value="Personal"></option>
+                <option value="Study"></option>
+                <option value="Health"></option>
+                <option value="Shopping"></option>
+              </datalist>
+            </div>
+
+            <h2 class="tasks-heading">Today's Tasks</h2>
+            <p id="savingIndicator" class="saving hidden">Saving...</p>
+            <p id="activeDateLabel" class="active-date-label hidden"></p>
+            <ul id="taskList" class="task-list"></ul>
+
+            <section id="historyPanel" class="history-panel">
+              <div class="toolbar">
+                <h3>Activity History</h3>
+                <button id="clearHistoryBtn" class="ghost" type="button">Clear History</button>
+              </div>
+              <ul id="historyList" class="history-list"></ul>
+            </section>
+          </section>
+
+          <section id="calendarPageSection" class="hidden">
+            <section class="calendar-panel">
+              <div class="toolbar calendar-toolbar">
+                <h3>Task Calendar</h3>
+                <div class="row calendar-nav">
+                  <button type="button" id="goTodayBtn" class="ghost">Today</button>
+                  <button type="button" id="prevMonthBtn" class="ghost">Prev</button>
+                  <select id="calendarMonthSelect" aria-label="Select month"></select>
+                  <select id="calendarYearSelect" aria-label="Select year"></select>
+                  <p id="calendarMonthLabel" class="calendar-month-label"></p>
+                  <button type="button" id="nextMonthBtn" class="ghost">Next</button>
+                  <button type="button" id="clearDateBtn" class="ghost">Show All</button>
+                </div>
+              </div>
+
+              <div class="calendar-weekdays">
+                <span>Sun</span>
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+              </div>
+              <div id="calendarGrid" class="calendar-grid"></div>
+
+              <div class="calendar-detail">
+                <p id="calendarSelectedLabel" class="calendar-selected-label">Select a date</p>
+                <ul id="calendarTaskList" class="calendar-task-list"></ul>
+              </div>
+            </section>
+          </section>
+
+          <section id="settingsPageSection" class="hidden">
+            <section class="settings-panel">
+              <div class="toolbar">
+                <h3>Account Settings</h3>
+              </div>
+              <p class="settings-subtitle">Manage your profile details.</p>
+
+              <div class="settings-profile-head">
+                <div class="settings-avatar-wrap">
+                  <div id="settingsAvatar" class="settings-avatar">TF</div>
+                  <img id="settingsAvatarImage" class="settings-avatar-image hidden" alt="Profile photo" />
+                </div>
+                <div>
+                  <p id="settingsDisplayName" class="settings-display-name">TaskForge User</p>
+                  <p id="settingsMeta" class="settings-meta">No profile data</p>
+                  <div class="settings-photo-actions">
+                    <input id="settingsPhotoInput" type="file" accept="image/*" class="hidden" />
+                    <button id="settingsPhotoBtn" type="button" class="ghost">Upload Photo</button>
+                    <button id="settingsPhotoRemoveBtn" type="button" class="ghost danger">Remove Photo</button>
+                  </div>
+                </div>
+              </div>
+
+              <form id="settingsForm" class="settings-form">
+                <div class="settings-field">
+                  <label for="settingsUsername">Username</label>
+                  <input id="settingsUsername" minlength="3" required />
+                </div>
+
+                <div class="settings-field">
+                  <label for="settingsEmail">Email</label>
+                  <input id="settingsEmail" type="email" required />
+                </div>
+
+                <div class="settings-field">
+                  <label for="settingsPhone">Phone</label>
+                  <input id="settingsPhone" required />
+                </div>
+
+                <div class="settings-field settings-field-full">
+                  <label for="settingsCreatedAt">Member Since</label>
+                  <input id="settingsCreatedAt" readonly />
+                </div>
+
+                <div class="settings-actions settings-field-full">
+                  <button id="saveSettingsBtn" type="submit">Save Changes</button>
+                  <button id="settingsLogoutBtn" type="button" class="ghost">Logout</button>
+                </div>
+              </form>
+            </section>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

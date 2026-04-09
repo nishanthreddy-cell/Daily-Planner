@@ -1,0 +1,22 @@
+# Dependencies
+backend/node_modules/
+frontend/node_modules/
+
+# Environment files
+*.env
+.env
+backend/.env
+frontend/.env
+
+# Build outputs
+frontend/dist/
+
+# SQLite local data and journals
+backend/todo.sqlite
+backend/todo.sqlite-shm
+backend/todo.sqlite-wal
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
